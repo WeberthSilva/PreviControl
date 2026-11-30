@@ -15,8 +15,8 @@ Aplicação desktop em JavaFX com persistência local via JPA/Hibernate e banco 
 | Integrante | Responsabilidade principal | O que faz na prática |
 | :--- | :--- | :--- |
 | **Weberth** | Modelo, banco H2, DAOs e suporte técnico | Mantém entidades, enums, `persistence.xml`, `JpaUtil` e DAOs, além de apoiar na integração e no `module-info.java`. |
-| **Membro 2** | Visual das telas (`.fxml`) | Monta as telas JavaFX em `src/main/resources/org/example/previcontrol/` e segue os nomes combinados de `fx:id` e `onAction`. |
-| **Membro 3** | Lógica dos controllers e integração | Implementa os `*Controller.java` ligados aos DAOs, atualiza tabelas/alertas na tela e garante `JpaUtil.close()` ao encerrar a aplicação. |
+| **Maria** | Visual das telas (`.fxml`) | Monta as telas JavaFX em `src/main/resources/org/example/previcontrol/` e segue os nomes combinados de `fx:id` e `onAction`. |
+| **Pedro** | Lógica dos controllers e integração | Implementa os `*Controller.java` ligados aos DAOs, atualiza tabelas/alertas na tela e garante `JpaUtil.close()` ao encerrar a aplicação. |
 
 ## Padrão de Telas, `fx:id` e `onAction`
 
