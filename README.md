@@ -1,6 +1,6 @@
 # PreviControl
 
-Aplicação desktop em JavaFX com persistência local via JPA/Hibernate e banco H2 em arquivo (`./dados/prevcontrol`), desenvolvida no 4º período do curso de Engenharia de Software com arquitetura simplificada em **MVC / DAO**.
+Aplicação desktop em JavaFX com persistência local via JPA/Hibernate e banco H2 em arquivo (./dados/prevcontrol), desenvolvida no 4º período do curso de Engenharia de Software com arquitetura simplificada em **MVC / DAO**.
 
 ## Arquitetura e Estrutura do Projeto
 
