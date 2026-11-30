@@ -4,9 +4,9 @@ Aplicação desktop em JavaFX com persistência local via JPA/Hibernate e banco 
 
 ## Arquitetura e Estrutura do Projeto
 
-- `model/` e `model/enums/`: entidades de domínio (`Cliente`, `Advogado`, `PedidoAposentadoria`, `Pagamento`) e enums (`SituacaoPedido`, `StatusPagamento`, `TipoAposentadoria`).
-- `dao/`: `JpaUtil` e classes de acesso a dados (`ClienteDAO`, `AdvogadoDAO`, `PedidoDAO`, `PagamentoDAO`).
-- `controller/`: classes `*Controller.java` responsáveis pela interação entre as telas JavaFX e os DAOs.
+- `model/` e model/enums/`: entidades de domínio (`Cliente`, `Advogado`, `PedidoAposentadoria`, `Pagamento`) e enums (`SituacaoPedido`, `StatusPagamento`, `TipoAposentadoria`).
+- `dao/`: JpaUtil` e classes de acesso a dados (`ClienteDAO`, `AdvogadoDAO`, `PedidoDAO`, `PagamentoDAO`).
+- `controller/`: classes *Controller.java` responsáveis pela interação entre as telas JavaFX e os DAOs.
 - `src/main/resources/org/example/previcontrol/`: arquivos de interface `.fxml`.
 - `src/main/resources/META-INF/persistence.xml`: configuração da unidade de persistência (`prevcontrol-pu`) apontando para `./dados/prevcontrol`.
 
