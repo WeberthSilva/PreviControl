@@ -11,6 +11,7 @@
         <class>org.example.previcontrol.model.Advogado</class>
         <class>org.example.previcontrol.model.PedidoAposentadoria</class>
         <class>org.example.previcontrol.model.Pagamento</class>
+        <class>org.example.previcontrol.model.Documento</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
@@ -19,7 +20,7 @@
             <property name="jakarta.persistence.jdbc.password" value=""/>
 
             <property name="hibernate.hbm2ddl.auto" value="update"/>
-            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.show_sql" value="false"/>
             <property name="hibernate.format_sql" value="true"/>
         </properties>
     </persistence-unit>

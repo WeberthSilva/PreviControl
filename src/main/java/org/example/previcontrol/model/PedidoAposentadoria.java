@@ -1,20 +1,14 @@
 package org.example.previcontrol.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
+
 import org.example.previcontrol.model.enums.SituacaoPedido;
 import org.example.previcontrol.model.enums.TipoAposentadoria;
+
 
 @Entity
 @Table(name = "PEDIDO_APOSENTADORIA")
@@ -52,6 +46,16 @@ public class PedidoAposentadoria {
     @JoinColumn(name = "advogado_id")
     private Advogado advogado;
 
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "PEDIDO_DOCUMENTO",
+            joinColumns = @JoinColumn(name = "pedido_id"),
+            inverseJoinColumns = @JoinColumn(name = "documento_id")
+    )
+    private Set<Documento> documentos = new HashSet<>();
+
+
+
     public PedidoAposentadoria() {
     }
 
@@ -75,10 +79,16 @@ public class PedidoAposentadoria {
         this.advogado = advogado;
     }
 
+
+
     @Override
     public String toString() {
         return "Pedido #" + (id != null ? id : "-") + " - " + (protocolo != null ? protocolo : "Sem protocolo");
     }
+
+
+
+
 
     public Long getId() {
         return id;
@@ -150,5 +160,22 @@ public class PedidoAposentadoria {
 
     public void setAdvogado(Advogado advogado) {
         this.advogado = advogado;
+    }
+
+
+    public Set<Documento> getDocumentos() {
+        return documentos;
+    }
+
+    public void adicionarDocumento(Documento documento) {
+        if (documento != null && documentos.add(documento)) {
+            documento.getPedidos().add(this);
+        }
+    }
+
+    public void removerDocumento(Documento documento) {
+        if (documento != null && documentos.remove(documento)) {
+            documento.getPedidos().remove(this);
+        }
     }
 }

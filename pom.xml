@@ -80,7 +80,7 @@
                     <execution>
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>br.com.prevcontrol.Main</mainClass>
+                            <mainClass>org.example.previcontrol.app.Launcher</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>

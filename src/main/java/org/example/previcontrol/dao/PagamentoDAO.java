@@ -74,4 +74,37 @@ public class PagamentoDAO {
             em.close();
         }
     }
+
+
+    public List<Pagamento> listarComPedido() {
+        EntityManager em = JpaUtil.getEntityManager();
+        try {
+            return em.createQuery(
+                    "SELECT pg FROM Pagamento pg " +
+                            "JOIN FETCH pg.pedido ped " +
+                            "JOIN FETCH ped.cliente " +
+                            "ORDER BY pg.dataVencimento ASC",
+                    Pagamento.class
+            ).getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
+    // CONSULTA JPQL 2 (Relatório): Pagamentos por status + soma total
+    public List<Pagamento> relatorioPorStatus(org.example.previcontrol.model.enums.StatusPagamento status) {
+        EntityManager em = JpaUtil.getEntityManager();
+        try {
+            return em.createQuery(
+                    "SELECT pg FROM Pagamento pg " +
+                            "JOIN FETCH pg.pedido ped " +
+                            "JOIN FETCH ped.cliente " +
+                            "WHERE pg.status = :status " +
+                            "ORDER BY pg.dataVencimento ASC",
+                    Pagamento.class
+            ).setParameter("status", status).getResultList();
+        } finally {
+            em.close();
+        }
+    }
 }

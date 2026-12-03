@@ -74,4 +74,37 @@ public class PedidoDAO {
             em.close();
         }
     }
+
+    public List<PedidoAposentadoria> listarComDetalhes() {
+        EntityManager em = JpaUtil.getEntityManager();
+        try {
+            return em.createQuery(
+                    "SELECT DISTINCT p FROM PedidoAposentadoria p " +
+                            "JOIN FETCH p.cliente " +
+                            "LEFT JOIN FETCH p.advogado " +
+                            "LEFT JOIN FETCH p.documentos " +
+                            "ORDER BY p.dataAbertura DESC",
+                    PedidoAposentadoria.class
+            ).getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
+    // CONSULTA JPQL 1 (Relatório): Pedidos por situação
+    public List<PedidoAposentadoria> relatorioPorSituacao(org.example.previcontrol.model.enums.SituacaoPedido situacao) {
+        EntityManager em = JpaUtil.getEntityManager();
+        try {
+            return em.createQuery(
+                    "SELECT DISTINCT p FROM PedidoAposentadoria p " +
+                            "JOIN FETCH p.cliente " +
+                            "LEFT JOIN FETCH p.advogado " +
+                            "WHERE p.situacao = :situacao " +
+                            "ORDER BY p.dataAbertura DESC",
+                    PedidoAposentadoria.class
+            ).setParameter("situacao", situacao).getResultList();
+        } finally {
+            em.close();
+        }
+    }
 }

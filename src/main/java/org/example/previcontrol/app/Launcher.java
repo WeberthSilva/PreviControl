@@ -1,4 +1,4 @@
-package org.example.previcontrol;
+package org.example.previcontrol.app;
 
 import javafx.application.Application;
 

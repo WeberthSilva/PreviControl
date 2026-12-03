@@ -1,3 +1,4 @@
+
 package org.example.previcontrol.model;
 
 import jakarta.persistence.Column;
@@ -6,12 +7,13 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
 import java.time.LocalDate;
 import java.time.Period;
 
 @Entity
 @Table(name = "CLIENTE")
-public class Cliente {
+public class Cliente implements Pessoa {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,7 +37,8 @@ public class Cliente {
     public Cliente() {
     }
 
-    public Cliente(String nome, String cpf, String telefone, LocalDate dataNascimento, String observacao) {
+    public Cliente(String nome, String cpf, String telefone,
+                   LocalDate dataNascimento, String observacao) {
         this.nome = nome;
         this.cpf = cpf;
         this.telefone = telefone;
@@ -47,7 +50,11 @@ public class Cliente {
         if (this.dataNascimento == null) {
             return 0;
         }
-        return Period.between(this.dataNascimento, LocalDate.now()).getYears();
+
+        return Period.between(
+                this.dataNascimento,
+                LocalDate.now()
+        ).getYears();
     }
 
     @Override
@@ -63,6 +70,7 @@ public class Cliente {
         this.id = id;
     }
 
+    @Override
     public String getNome() {
         return nome;
     }
@@ -71,6 +79,7 @@ public class Cliente {
         this.nome = nome;
     }
 
+    @Override
     public String getCpf() {
         return cpf;
     }
@@ -79,6 +88,7 @@ public class Cliente {
         this.cpf = cpf;
     }
 
+    @Override
     public String getTelefone() {
         return telefone;
     }

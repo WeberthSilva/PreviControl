@@ -1,3 +1,4 @@
+
 package org.example.previcontrol.model;
 
 import jakarta.persistence.Column;
@@ -9,7 +10,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "ADVOGADO")
-public class Advogado {
+public class Advogado implements Pessoa {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -50,6 +51,7 @@ public class Advogado {
         this.id = id;
     }
 
+    @Override
     public String getNome() {
         return nome;
     }
@@ -58,6 +60,7 @@ public class Advogado {
         this.nome = nome;
     }
 
+    @Override
     public String getCpf() {
         return cpf;
     }
@@ -66,6 +69,7 @@ public class Advogado {
         this.cpf = cpf;
     }
 
+    @Override
     public String getTelefone() {
         return telefone;
     }
