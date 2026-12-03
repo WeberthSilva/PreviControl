@@ -1,27 +1,45 @@
 package org.example.previcontrol.dao;
 
+import jakarta.persistence.EntityManager;
+import org.hibernate.Session;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class BackupUtil {
 
     public static Path realizarBackup() throws IOException {
-        Path origem = Paths.get("dados", "prevcontrol.mv.db");
-        if (!Files.exists(origem)) {
-            throw new IOException("Arquivo do banco de dados não encontrado em: " + origem.toAbsolutePath());
+        Path pasta = Path.of("backups");
+        Files.createDirectories(pasta);
+
+        String data = LocalDateTime.now().format(
+            DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS")
+        );
+
+        Path destino = pasta.resolve(
+            "backup_prevcontrol_" + data + ".zip"
+        ).toAbsolutePath();
+
+        EntityManager em = JpaUtil.getEntityManager();
+
+        try {
+            em.unwrap(Session.class).doWork(conexao -> {
+                try (var comando = conexao.createStatement()) {
+                    String caminho = destino.toString()
+                        .replace("\\", "/")
+                        .replace("'", "''");
+
+                    comando.execute("BACKUP TO '" + caminho + "'");
+                }
+            });
+
+            return destino;
+        } catch (Exception e) {
+            throw new IOException("Falha no backup", e);
+        } finally {
+            em.close();
         }
-        Path pastaBackup = Paths.get("backups");
-        Files.createDirectories(pastaBackup);
-
-        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
-        Path destino = pastaBackup.resolve("backup_prevcontrol_" + timestamp + ".mv.db");
-
-        Files.copy(origem, destino, StandardCopyOption.REPLACE_EXISTING);
-        return destino.toAbsolutePath();
     }
 }
