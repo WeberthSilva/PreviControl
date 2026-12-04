@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" xmlns="http://javafx.com"
+      xmlns:fx="http://javafx.com"
+      fx:controller="org.example.previcontrol.controller.PagamentoController">
+    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+
+    <VBox spacing="10" styleClass="card">
+        <Label text="Lançamento de Pagamento" styleClass="section-title"/>
+        <GridPane hgap="12" vgap="10">
+            <Label text="Pedido*:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbPagamentoPedido" prefWidth="260" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Valor (R$)*:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtPagamentoValor" promptText="Ex.: 850.00" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Vencimento*:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="dpPagamentoVencimento" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Status*:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cbPagamentoStatus" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button text="Salvar Pagamento" styleClass="button-primary" onAction="#salvarPagamento"/>
+            <Button text="Marcar como Pago" onAction="#marcarPagamentoComoPago"/>
+            <Button text="Excluir" styleClass="button-danger" onAction="#excluirPagamento"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Status:"/>
+            <ComboBox fx:id="cbFiltroStatusPagamento" onAction="#filtrarPagamentos"/>
+            <Button text="Todos" onAction="#carregarPagamentos"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="tblPagamentos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colPagamentoId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colPagamentoPedido" text="Pedido" prefWidth="190"/>
+            <TableColumn fx:id="colPagamentoCliente" text="Cliente" prefWidth="190"/>
+            <TableColumn fx:id="colPagamentoValor" text="Valor (R$)" prefWidth="110"/>
+            <TableColumn fx:id="colPagamentoVencimento" text="Vencimento" prefWidth="120"/>
+            <TableColumn fx:id="colPagamentoStatus" text="Status" prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>
