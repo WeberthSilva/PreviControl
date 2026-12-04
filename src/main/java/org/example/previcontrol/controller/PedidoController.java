@@ -2,6 +2,7 @@ package org.example.previcontrol.controller;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.function.Consumer;
 import javafx.beans.property.SimpleStringProperty;
@@ -139,60 +140,131 @@ cbPedidoDocumento.setItems(FXCollections.observableArrayList(documentoDAO.listar
      }
  }
 
- @FXML
- private void salvarPedido() {
-   try {
-     Cliente cliente = cbPedidoCliente.getValue();
-     TipoAposentadoria tipo = cbPedidoTipo.getValue();
-     SituacaoPedido situacao = cbPedidoSituacao.getValue();
-     LocalDate abertura = dpPedidoAbertura.getValue();
+    @FXML
+    private void salvarPedido() {
+        try {
+            Cliente cliente = cbPedidoCliente.getValue();
+            TipoAposentadoria tipo = cbPedidoTipo.getValue();
+            SituacaoPedido situacao = cbPedidoSituacao.getValue();
+            LocalDate abertura = lerDataAbertura();
 
-      if (cliente == null || tipo == null || situacao == null || abertura == null) {
-         alertaAviso("Selecione Cliente, Tipo, Situação e Data de Abertura.");
-         return;
-      }
+            if (cliente == null || tipo == null || situacao == null || abertura == null) {
+                alertaAviso("Selecione Cliente, Tipo, Situação e Data de Abertura.");
+                return;
+            }
 
-     BigDecimal honorarios = BigDecimal.ZERO;
-     if (!txtPedidoHonorarios.getText().trim().isEmpty()) {
-        honorarios = new
-BigDecimal(txtPedidoHonorarios.getText().trim().replace(",", "."));
-     }
+            BigDecimal honorarios = BigDecimal.ZERO;
+            String textoHonorarios = txtPedidoHonorarios.getText().trim();
+            if (!textoHonorarios.isEmpty()) {
+                honorarios = new BigDecimal(textoHonorarios.replace(",", "."));
+            }
 
-     String protocolo = txtPedidoProtocolo.getText().trim().isEmpty() ? null :
-txtPedidoProtocolo.getText().trim();
-     if (honorarios.signum() < 0 || honorarios.scale() > 2 || honorarios.compareTo(new BigDecimal("9999999999.99")) > 0) {
-         alertaAviso("Honorários inválidos. Informe valor não negativo com até duas casas decimais."); return;
-     }
-     if (abertura.isAfter(LocalDate.now())) {
-         alertaAviso("A data de abertura não pode estar no futuro."); return;
-     }
-     boolean novo = pedidoSelecionado == null;
-     PedidoAposentadoria pedido = novo ? new PedidoAposentadoria() : pedidoSelecionado;
-     pedido.setProtocolo(protocolo);
-     pedido.setTipo(tipo);
-     pedido.setSituacao(situacao);
-     pedido.setDataAbertura(abertura);
-     pedido.setValorHonorarios(honorarios);
-     pedido.setDocumentosPendentes(txtPedidoDocsPendentes.getText().trim());
-     pedido.setCliente(cliente);
-     pedido.setAdvogado(cbPedidoAdvogado.getValue());
-     Documento doc = cbPedidoDocumento.getValue();
-     // Altera o lado proprietário da relação sem acessar a coleção inversa lazy.
-     if (doc != null && pedido.getDocumentos().stream().noneMatch(d -> java.util.Objects.equals(d.getId(), doc.getId()))) {
-         pedido.getDocumentos().add(doc);
-     }
-     if (novo) pedidoDAO.salvar(pedido); else pedidoDAO.atualizar(pedido);
-        limparPedido();
-        carregarPedidos();
-        if (onAlteradoCallback != null) onAlteradoCallback.run();
-        notificarStatus("Pedido salvo com sucesso.");
-     } catch (NumberFormatException e) {
-        alertaAviso("Valor de honorários inválido. Use números, ex.: 2500.00");
-     } catch (Exception e) {
-        alertaErro("Erro ao salvar pedido: " + e.getMessage());
-     }
- }
+            String protocolo = txtPedidoProtocolo.getText().trim().isEmpty()
+                    ? null
+                    : txtPedidoProtocolo.getText().trim();
 
+            if (honorarios.signum() < 0
+                    || honorarios.scale() > 2
+                    || honorarios.compareTo(new BigDecimal("9999999999.99")) > 0) {
+                alertaAviso("Honorários inválidos. Informe valor não negativo com até duas casas decimais.");
+                return;
+            }
+
+            if (abertura.isAfter(LocalDate.now())) {
+                alertaAviso("A data de abertura não pode estar no futuro.");
+                return;
+            }
+
+            boolean novo = pedidoSelecionado == null;
+            PedidoAposentadoria pedido = novo ? new PedidoAposentadoria() : pedidoSelecionado;
+
+            List<PedidoAposentadoria> existentes = pedidoDAO.listarComDetalhes();
+
+            if (protocolo != null) {
+                boolean protocoloDuplicado = existentes.stream()
+                        .anyMatch(p -> protocolo.equalsIgnoreCase(nvl(p.getProtocolo()).trim())
+                                && (novo || !java.util.Objects.equals(p.getId(), pedido.getId())));
+                if (protocoloDuplicado) {
+                    alertaAviso("Já existe um pedido cadastrado com o protocolo \"" + protocolo + "\".");
+                    return;
+                }
+            }
+
+            boolean duplicadoAtivo = existentes.stream()
+                    .anyMatch(p -> p.getCliente() != null
+                            && java.util.Objects.equals(p.getCliente().getId(), cliente.getId())
+                            && p.getTipo() == tipo
+                            && p.getSituacao() != SituacaoPedido.CONCLUIDO
+                            && (novo || !java.util.Objects.equals(p.getId(), pedido.getId())));
+
+            if (duplicadoAtivo) {
+                boolean confirmar = ValidacoesController.confirmar(
+                        "Já existe um pedido de \"" + tipo.getDescricao() + "\" em aberto para este cliente. Deseja salvar mesmo assim?"
+                );
+                if (!confirmar) {
+                    return;
+                }
+            }
+
+            pedido.setProtocolo(protocolo);
+            pedido.setTipo(tipo);
+            pedido.setSituacao(situacao);
+            pedido.setDataAbertura(abertura);
+            pedido.setValorHonorarios(honorarios);
+            pedido.setDocumentosPendentes(txtPedidoDocsPendentes.getText().trim());
+            pedido.setCliente(cliente);
+            pedido.setAdvogado(cbPedidoAdvogado.getValue());
+
+            Documento doc = cbPedidoDocumento.getValue();
+            if (doc != null && pedido.getDocumentos().stream()
+                    .noneMatch(d -> java.util.Objects.equals(d.getId(), doc.getId()))) {
+                pedido.getDocumentos().add(doc);
+            }
+
+            if (novo) {
+                pedidoDAO.salvar(pedido);
+            } else {
+                pedidoDAO.atualizar(pedido);
+            }
+
+            limparPedido();
+            carregarPedidos();
+            if (onAlteradoCallback != null) {
+                onAlteradoCallback.run();
+            }
+            notificarStatus("Pedido salvo com sucesso.");
+        } catch (NumberFormatException e) {
+            alertaAviso("Valor de honorários inválido. Use números, ex.: 2500.00");
+        } catch (Exception e) {
+            alertaErro("Erro ao salvar pedido: " + e.getMessage());
+        }
+    }
+
+    private LocalDate lerDataAbertura() {
+        try {
+            dpPedidoAbertura.setValue(null);
+        } catch (Exception ignored) {
+        }
+
+        LocalDate valor = dpPedidoAbertura.getValue();
+        if (valor != null) {
+            return valor;
+        }
+
+        String texto = dpPedidoAbertura.getEditor().getText();
+        if (texto == null || texto.isBlank()) {
+            return null;
+        }
+
+        texto = texto.trim();
+        for (String pattern : List.of("dd/MM/yyyy", "d/M/yyyy", "yyyy-MM-dd")) {
+            try {
+                return LocalDate.parse(texto, DateTimeFormatter.ofPattern(pattern));
+            } catch (Exception ignored) {
+            }
+        }
+        return null;
+    }
   @FXML
   private void excluirPedido() {
     if (pedidoSelecionado == null) {
@@ -211,19 +283,27 @@ txtPedidoProtocolo.getText().trim();
     }
   }
 
- @FXML
- private void limparPedido() {
-   pedidoSelecionado = null;
-   txtPedidoProtocolo.clear();
-   txtPedidoHonorarios.clear();
-   txtPedidoDocsPendentes.clear();
-   cbPedidoCliente.getSelectionModel().clearSelection();
-   cbPedidoAdvogado.getSelectionModel().clearSelection();
-   cbPedidoDocumento.getSelectionModel().clearSelection();
-   cbPedidoTipo.getSelectionModel().selectFirst();
-   cbPedidoSituacao.getSelectionModel().selectFirst();
+    @FXML
+    private void limparPedido() {
+        pedidoSelecionado = null;
+        txtPedidoProtocolo.clear();
+        txtPedidoHonorarios.clear();
+        txtPedidoDocsPendentes.clear();
+
+        cbPedidoCliente.setValue(null);
+        cbPedidoCliente.getSelectionModel().clearSelection();
+
+        cbPedidoAdvogado.setValue(null);
+        cbPedidoAdvogado.getSelectionModel().clearSelection();
+
+        cbPedidoDocumento.setValue(null);
+        cbPedidoDocumento.getSelectionModel().clearSelection();
+
+        cbPedidoTipo.getSelectionModel().selectFirst();
+        cbPedidoSituacao.getSelectionModel().selectFirst();
 
         dpPedidoAbertura.setValue(LocalDate.now());
+        dpPedidoAbertura.getEditor().clear();
         tblPedidos.getSelectionModel().clearSelection();
     }
 

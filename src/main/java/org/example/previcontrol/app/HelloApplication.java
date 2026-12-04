@@ -28,6 +28,7 @@ public class HelloApplication extends Application {
         stage.setTitle("PreviControl - Gestão Previdenciária");
         stage.setScene(scene);
         stage.show();
+
     }
 
     @Override

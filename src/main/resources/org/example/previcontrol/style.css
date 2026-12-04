@@ -1,0 +1,248 @@
+/* =========================================================
+   PREVICONTROL - ESTILO GLOBAL JAVAFX
+   ========================================================= */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #eef4fb; /* Azul-gelo suave */
+    -fx-text-fill: #0f172a;
+}
+
+/* Opcional: deixar o cabeçalho da tabela e linhas alternadas no mesmo tom */
+.table-view .column-header-background {
+    -fx-background-color: #dbeafe;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f4f8fd;
+}}
+
+/* Cabeçalho superior (casando com .topbar do main-view.fxml) */
+.topbar, .header-box {
+    -fx-background-color: linear-gradient(to right, #0f172a, #1e3a8a);
+    -fx-padding: 14 20 14 20;
+}
+
+.topbar-title, .header-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.topbar-subtitle, .header-subtitle {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 12px;
+}
+
+/* Abas (TabPane) */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #e2e8f0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 10 18 10 18;
+    -fx-cursor: hand;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #1d4ed8;
+    -fx-border-width: 0 0 3 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #475569;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #1d4ed8;
+}
+
+/* Cartões / containers de formulário */
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.06), 8, 0, 0, 2);
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+/* Campos de entrada */
+.text-field, .text-area, .combo-box, .date-picker .text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10 6 10;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused .text-field {
+    -fx-border-color: #2563eb;
+    -fx-border-width: 1.5;
+}
+
+/* Botões */
+.button {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #cbd5e1;
+}
+
+.btn-primary {
+    -fx-background-color: #1d4ed8;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1e40af;
+}
+
+.btn-danger {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #b91c1c;
+}
+
+.btn-success {
+    -fx-background-color: #16a34a;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-success:hover {
+    -fx-background-color: #15803d;
+}
+
+/* Tabelas (TableView) */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f1f5f9;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #334155;
+    -fx-font-weight: bold;
+    -fx-padding: 8 6 8 6;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f8fafc;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1e3a8a;
+}
+
+/* Barra de status inferior (casando com .statusbar do main-view.fxml) */
+.statusbar, .status-bar {
+    -fx-background-color: #e2e8f0;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 6 14 6 14;
+}
+
+.statusbar .label, .status-bar .label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+}/* Remove a linha pontilhada/azul de foco ao redor do texto da aba */
+ .tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+     -fx-border-color: transparent;
+ }
+
+ /* Cabeçalho da TableView moderno (tira o gradiente cinzento nativo do JavaFX) */
+ .table-view .column-header-background {
+     -fx-background-color: #dbeafe;
+     -fx-background-insets: 0;
+     -fx-padding: 2 0 2 0;
+ }
+
+ .table-view .column-header, .table-view .filler {
+     -fx-background-color: transparent;
+     -fx-border-color: transparent #bfdbfe #bfdbfe transparent;
+     -fx-border-width: 0 1 1 0;
+ }
+
+ .table-view .column-header .label {
+     -fx-text-fill: #1e3a8a;
+     -fx-font-weight: bold;
+     -fx-font-size: 12.5px;
+     -fx-padding: 8 8 8 8;
+ }
+
+ /* Células da tabela com mais respiro */
+ .table-cell {
+     -fx-padding: 7 8 7 8;
+     -fx-border-color: transparent #f1f5f9 transparent transparent;
+ }
+
+ .table-row-cell:hover {
+     -fx-background-color: #eff6ff;
+ }
+
+ .table-row-cell:selected {
+     -fx-background-color: #bfdbfe;
+     -fx-text-fill: #0f172a;
+ }
+
+ /* DatePicker mais alinhado com os TextFields */
+ .date-picker {
+     -fx-background-color: transparent;
+ }
+
+ .date-picker > .arrow-button {
+     -fx-background-color: #dbeafe;
+     -fx-background-radius: 0 6 6 0;
+     -fx-border-color: #cbd5e1;
+     -fx-border-width: 1 1 1 0;
+     -fx-border-radius: 0 6 6 0;
+     -fx-cursor: hand;
+ }
+
+ .date-picker > .arrow-button:hover {
+     -fx-background-color: #bfdbfe;
+ }.button-danger {
+      -fx-background-color: #E53935;
+      -fx-text-fill: white;
+      -fx-background-radius: 6px;
+      -fx-cursor: hand;
+  }
+
+  .button-danger:hover {
+      -fx-background-color: #C62828;
+  }
+  .button-primary {
+      -fx-background-color: #1976D2;
+      -fx-text-fill: white;
+      -fx-background-radius: 6px;
+      -fx-cursor: hand;
+  }
+
+  .button-primary:hover {
+      -fx-background-color: #1565C0;
+  }

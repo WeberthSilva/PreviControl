@@ -1,30 +1,36 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-
-<BorderPane xmlns="http://javafx.com"
-            xmlns:fx="http://javafx.com"
-            fx:controller="org.example.previcontrol.controller.MainController"
-            prefWidth="980" prefHeight="650">
-
+<?xml version="1.0" encoding="UTF-8"?>  <?import javafx.scene.control.*?> <?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.previcontrol.controller.MainController">
+    <top>
+        <VBox spacing="3" styleClass="topbar">
+            <Label text="PreviControl" styleClass="topbar-title"/>
+            <Label text="Controle local de clientes, advogados, pedidos, pagamentos, relatórios e backup"
+                   styleClass="topbar-subtitle"/>
+        </VBox>
+    </top>
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE">
             <Tab text="Clientes">
-                <fx:include source="aba-clientes.fxml"/>
+                <fx:include fx:id="clienteTab" source="aba-clientes.fxml"/>
             </Tab>
             <Tab text="Advogados">
-                <fx:include source="aba-advogados.fxml"/>
+                <fx:include fx:id="advogadoTab" source="aba-advogados.fxml"/>
             </Tab>
             <Tab text="Pedidos">
-                <fx:include source="aba-pedidos.fxml"/>
+                <fx:include fx:id="pedidoTab" source="aba-pedidos.fxml"/>
             </Tab>
             <Tab text="Pagamentos">
-                <fx:include source="aba-pagamentos.fxml"/>
+                <fx:include fx:id="pagamentoTab" source="aba-pagamentos.fxml"/>
             </Tab>
-            <Tab text="Relatórios e Backup">
-                <fx:include source="aba-relatorios.fxml"/>
+            <Tab text="Relatórios &amp; Backup">
+                <fx:include fx:id="relatorioBackupTab" source="aba-relatorios.fxml"/>
             </Tab>
         </TabPane>
     </center>
+
+    <bottom>
+        <HBox styleClass="statusbar">
+            <Label fx:id="lblRodape" text="Pronto."/>
+        </HBox>
+    </bottom>
 </BorderPane>

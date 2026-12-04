@@ -1,5 +1,7 @@
 package org.example.previcontrol.controller;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
@@ -66,66 +68,118 @@ onAlteradoCallback) {
    this.onAlteradoCallback = onAlteradoCallback;
 
  }
+    private boolean cpfValido(String cpf) {
+        if (cpf == null || cpf.length() != 11) {
+            return false;
+        }
+        if (cpf.matches("(\\d)\\1{10}")) {
+            return false;
+        }
+
+        int soma1 = 0;
+        for (int i = 0; i < 9; i++) {
+            soma1 += (cpf.charAt(i) - '0') * (10 - i);
+        }
+        int dig1 = 11 - (soma1 % 11);
+        if (dig1 >= 10) {
+            dig1 = 0;
+        }
+        if (dig1 != (cpf.charAt(9) - '0')) {
+            return false;
+        }
+
+        int soma2 = 0;
+        for (int i = 0; i < 10; i++) {
+            soma2 += (cpf.charAt(i) - '0') * (11 - i);
+        }
+        int dig2 = 11 - (soma2 % 11);
+        if (dig2 >= 10) {
+            dig2 = 0;
+        }
+        return dig2 == (cpf.charAt(10) - '0');
+    }
 
  public List<Cliente> listarTodos() {
    return clienteDAO.listarTodos();
  }
 
- @FXML
- private void salvarCliente() {
-   try {
-     String textoData = dpClienteNascimento.getEditor().getText().trim();
-java.time.LocalDate nascimento = null;
+    @FXML
+    private void salvarCliente() {
+        try {
+            String nome = txtClienteNome.getText().trim();
+            String cpf = normalizarCpf(txtClienteCpf.getText());
+            if (nome.isEmpty() || cpf.isEmpty()) {
+                alertaAviso("Preencha pelo menos Nome e CPF do cliente.");
+                return;
+            }
+            if (!cpfValido(cpf)) {
+                alertaAviso("Informe um CPF válido com 11 dígitos.");
+                return;
+            }
 
-if (!textoData.isEmpty()) {
-    try {
-        nascimento = java.time.LocalDate.parse(
-            textoData,
-            java.time.format.DateTimeFormatter.ofPattern("d/M/uuuu")
-                .withResolverStyle(java.time.format.ResolverStyle.STRICT)
-        );
-    } catch (java.time.format.DateTimeParseException e) {
-        alertaAviso("Data invalida. Use DD/MM/AAAA.");
-        return;
-    }
-}
-String nome = txtClienteNome.getText().trim();
-     String cpf = txtClienteCpf.getText().trim();
-     if (nome.isEmpty() || cpf.isEmpty()) {
-        alertaAviso("Preencha pelo menos Nome e CPF do cliente.");
-        return;
-     }
-     if (!cpf.matches("[0-9.\\- ]+") || !ValidacoesController.cpfValido(cpf)) {
-        alertaAviso("CPF inválido. Confira os 11 dígitos.");
-        return;
-     }
-     cpf = cpf.replaceAll("[^0-9]", "");
-     if (nascimento != null && nascimento.isAfter(java.time.LocalDate.now())) {
-        alertaAviso("A data de nascimento não pode estar no futuro.");
-        return;
-     }
-     if (clienteSelecionado == null) {
-        Cliente novo = new Cliente(nome, cpf, txtClienteTelefone.getText().trim(),
-nascimento, txtClienteObs.getText().trim());
-        clienteDAO.salvar(novo);
-        notificarStatus("Cliente salvo com sucesso.");
-     } else {
-        clienteSelecionado.setNome(nome);
-        clienteSelecionado.setCpf(cpf);
-        clienteSelecionado.setTelefone(txtClienteTelefone.getText().trim());
+            LocalDate dataNascimento = lerDataNascimento();
+            if (dataNascimento != null && dataNascimento.isAfter(LocalDate.now())) {
+                alertaAviso("A data de nascimento não pode ser uma data futura.");
+                return;
+            }
 
-clienteSelecionado.setDataNascimento(nascimento);
-          clienteSelecionado.setObservacao(txtClienteObs.getText().trim());
-          clienteDAO.atualizar(clienteSelecionado);
-          notificarStatus("Cliente atualizado com sucesso.");
-       }
-       limparCliente();
-       carregarClientes();
-       if (onAlteradoCallback != null) onAlteradoCallback.run();
-    } catch (Exception e) {
-       alertaErro("Erro ao salvar cliente: " + e.getMessage());
+            if (clienteSelecionado == null) {
+                Cliente novo = new Cliente(
+                        nome,
+                        cpf,
+                        txtClienteTelefone.getText().trim(),
+                        dataNascimento,
+                        txtClienteObs.getText().trim()
+                );
+                clienteDAO.salvar(novo);
+                notificarStatus("Cliente guardado com sucesso.");
+            } else {
+                clienteSelecionado.setNome(nome);
+                clienteSelecionado.setCpf(cpf);
+                clienteSelecionado.setTelefone(txtClienteTelefone.getText().trim());
+                clienteSelecionado.setDataNascimento(dataNascimento);
+                clienteSelecionado.setObservacao(txtClienteObs.getText().trim());
+                clienteDAO.atualizar(clienteSelecionado);
+                notificarStatus("Cliente atualizado com sucesso.");
+            }
+            limparCliente();
+            carregarClientes();
+            if (onAlteradoCallback != null) onAlteradoCallback.run();
+        } catch (Exception e) {
+            String msg = e.getMessage() != null ? e.getMessage() : "";
+            if (msg.contains("23505") || msg.toLowerCase().contains("unique index")) {
+                alertaAviso("Já existe um cliente cadastrado com este CPF.");
+            } else {
+                alertaErro("Não foi possível guardar os dados do cliente. Verifique os campos e tente novamente.");
+            }
+        }
     }
-  }
+
+    private LocalDate lerDataNascimento() {
+        try {
+            dpClienteNascimento.setValue(null);
+        } catch (Exception ignored) {
+        }
+
+        LocalDate valor = dpClienteNascimento.getValue();
+        if (valor != null) {
+            return valor;
+        }
+
+        String texto = dpClienteNascimento.getEditor().getText();
+        if (texto == null || texto.isBlank()) {
+            return null;
+        }
+
+        texto = texto.trim();
+        for (String pattern : List.of("dd/MM/yyyy", "d/M/yyyy", "yyyy-MM-dd")) {
+            try {
+                return LocalDate.parse(texto, DateTimeFormatter.ofPattern(pattern));
+            } catch (Exception ignored) {
+            }
+        }
+        return null;
+    }
 
  @FXML
  private void excluirCliente() {
@@ -146,16 +200,18 @@ clienteSelecionado.setDataNascimento(nascimento);
     }
   }
 
-  @FXML
-  private void limparCliente() {
-    clienteSelecionado = null;
-    txtClienteNome.clear();
-    txtClienteCpf.clear();
-    txtClienteTelefone.clear();
-    dpClienteNascimento.setValue(null); dpClienteNascimento.getEditor().clear();
-    txtClienteObs.clear();
-    tblClientes.getSelectionModel().clearSelection();
-  }
+    @FXML
+    private void limparCliente() {
+        clienteSelecionado = null;
+        txtClienteNome.clear();
+        txtClienteCpf.clear();
+        txtClienteTelefone.clear();
+        dpClienteNascimento.setValue(null);
+        dpClienteNascimento.getEditor().clear();
+        txtClienteObs.clear();
+        tblClientes.getSelectionModel().clearSelection();
+        txtClienteNome.requestFocus();
+    }
 
   @FXML
   private void filtrarClientes() {
@@ -194,5 +250,9 @@ c.getCpf().toLowerCase().contains(filtro))
       Alert a = new Alert(Alert.AlertType.ERROR, msg, ButtonType.OK);
       a.setHeaderText("Erro");
       a.showAndWait();
+    }
+
+    private String normalizarCpf(String cpf) {
+        return cpf == null ? "" : cpf.replaceAll("\\D", "");
     }
 }

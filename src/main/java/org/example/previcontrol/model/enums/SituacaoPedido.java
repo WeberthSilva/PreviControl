@@ -15,6 +15,22 @@ public enum SituacaoPedido {
         return descricao;
     }
 
+    public boolean isFinal() {
+        return this == CONCLUIDO;
+    }
+
+    public static SituacaoPedido fromDescricao(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return null;
+        }
+        for (SituacaoPedido s : values()) {
+            if (s.name().equalsIgnoreCase(texto.trim()) || s.descricao.equalsIgnoreCase(texto.trim())) {
+                return s;
+            }
+        }
+        return null;
+    }
+
     @Override
     public String toString() {
         return descricao;

@@ -47,14 +47,14 @@ public class Cliente implements Pessoa {
     }
 
     public int calcularIdade() {
-        if (this.dataNascimento == null) {
+        return calcularIdade(this.dataNascimento, LocalDate.now());
+    }
+
+    public int calcularIdade(LocalDate nascimento, LocalDate referencia) {
+        if (nascimento == null || referencia == null || nascimento.isAfter(referencia)) {
             return 0;
         }
-
-        return Period.between(
-                this.dataNascimento,
-                LocalDate.now()
-        ).getYears();
+        return Period.between(nascimento, referencia).getYears();
     }
 
     @Override

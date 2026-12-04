@@ -1,32 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
-<VBox spacing="12" xmlns="http://javafx.com"
-      xmlns:fx="http://javafx.com"
+<VBox spacing="12" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.example.previcontrol.controller.RelatorioBackupController">
-    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
-
+    <padding>
+        <Insets top="14" right="14" bottom="14" left="14"/>
+    </padding>
     <VBox spacing="10" styleClass="card">
         <Label text="Relatórios (JPQL)" styleClass="section-title"/>
         <HBox spacing="10" alignment="CENTER_LEFT">
             <Label text="Pedidos por situação:"/>
             <ComboBox fx:id="cbRelatorioSituacao"/>
             <Button text="Gerar" styleClass="button-primary" onAction="#gerarRelatorioPedidos"/>
-
             <Separator orientation="VERTICAL"/>
-
             <Label text="Pagamentos por status:"/>
             <ComboBox fx:id="cbRelatorioStatus"/>
             <Button text="Gerar" styleClass="button-primary" onAction="#gerarRelatorioPagamentos"/>
         </HBox>
     </VBox>
-
     <TextArea fx:id="txtAreaRelatorio" editable="false" VBox.vgrow="ALWAYS"
               style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 13px;"/>
-
     <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card">
         <Button text="Fazer Backup do Banco" styleClass="button-primary" onAction="#fazerBackup"/>
         <Label fx:id="lblBackupStatus" text="Nenhum backup realizado nesta sessão."/>

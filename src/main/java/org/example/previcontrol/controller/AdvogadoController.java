@@ -66,42 +66,61 @@ onAlteradoCallback) {
    return advogadoDAO.listarTodos();
  }
 
- @FXML
- private void salvarAdvogado() {
-   try {
-     String nome = txtAdvogadoNome.getText().trim();
-     String cpf = txtAdvogadoCpf.getText().trim();
-     String oab = txtAdvogadoOab.getText().trim();
-     if (nome.isEmpty() || cpf.isEmpty() || oab.isEmpty()) {
-        alertaAviso("Preencha Nome, CPF e OAB do advogado.");
-        return;
-     }
-     if (!cpf.matches("[0-9.\\- ]+") || !ValidacoesController.cpfValido(cpf)) {
-        alertaAviso("CPF inválido. Confira os 11 dígitos.");
-        return;
-     }
-     cpf = cpf.replaceAll("[^0-9]", "");
-     if (advogadoSelecionado == null) {
+    @FXML
+    private void salvarAdvogado() {
+        try {
+            String nome = txtAdvogadoNome.getText().trim();
+            String cpfBruto = txtAdvogadoCpf.getText().trim();
+            String oab = txtAdvogadoOab.getText().trim().toUpperCase();
 
-          Advogado novo = new Advogado(nome, cpf,
-txtAdvogadoTelefone.getText().trim(), oab);
-          advogadoDAO.salvar(novo);
-          notificarStatus("Advogado salvo com sucesso.");
-       } else {
-          advogadoSelecionado.setNome(nome);
-          advogadoSelecionado.setCpf(cpf);
-          advogadoSelecionado.setTelefone(txtAdvogadoTelefone.getText().trim());
-          advogadoSelecionado.setOab(oab);
-          advogadoDAO.atualizar(advogadoSelecionado);
-          notificarStatus("Advogado atualizado com sucesso.");
-       }
-       limparAdvogado();
-       carregarAdvogados();
-       if (onAlteradoCallback != null) onAlteradoCallback.run();
-    } catch (Exception e) {
-       alertaErro("Erro ao salvar advogado: " + e.getMessage());
+            if (nome.isEmpty() || cpfBruto.isEmpty() || oab.isEmpty()) {
+                alertaAviso("Preencha Nome, CPF e OAB do advogado.");
+                return;
+            }
+
+            if (!cpfBruto.matches("[0-9.\\- ]+")) {
+                alertaAviso("CPF inválido. Confira os 11 dígitos.");
+                return;
+            }
+
+            String cpf = cpfBruto.replaceAll("\\D", "");
+            if (!ValidacoesController.cpfValido(cpf)) {
+                alertaAviso("CPF inválido. Confira os 11 dígitos.");
+                return;
+            }
+
+            if (advogadoSelecionado == null) {
+                Advogado novo = new Advogado(
+                        nome,
+                        cpf,
+                        txtAdvogadoTelefone.getText().trim(),
+                        oab
+                );
+                advogadoDAO.salvar(novo);
+                notificarStatus("Advogado salvo com sucesso.");
+            } else {
+                advogadoSelecionado.setNome(nome);
+                advogadoSelecionado.setCpf(cpf);
+                advogadoSelecionado.setTelefone(txtAdvogadoTelefone.getText().trim());
+                advogadoSelecionado.setOab(oab);
+                advogadoDAO.atualizar(advogadoSelecionado);
+                notificarStatus("Advogado atualizado com sucesso.");
+            }
+
+            limparAdvogado();
+            carregarAdvogados();
+            if (onAlteradoCallback != null) {
+                onAlteradoCallback.run();
+            }
+        } catch (Exception e) {
+            String msg = e.getMessage() != null ? e.getMessage() : "";
+            if (msg.contains("23505") || msg.toLowerCase().contains("unique index")) {
+                alertaAviso("Já existe um advogado cadastrado com este CPF ou OAB.");
+            } else {
+                alertaErro("Não foi possível salvar os dados do advogado. Verifique os campos e tente novamente.");
+            }
+        }
     }
-  }
 
  @FXML
  private void excluirAdvogado() {
@@ -169,5 +188,25 @@ a.getOab().toLowerCase().contains(filtro))
    a.setHeaderText("Erro");
 
         a.showAndWait();
+    }
+    private String normalizarCpf(String cpf) {
+        return cpf == null ? "" : cpf.replaceAll("\\D", "");
+    }
+
+    private boolean cpfValido(String cpf) {
+        if (cpf == null || cpf.length() != 11 || cpf.matches("(\\d)\\1{10}")) {
+            return false;
+        }
+        int soma1 = 0;
+        for (int i = 0; i < 9; i++) soma1 += (cpf.charAt(i) - '0') * (10 - i);
+        int dig1 = 11 - (soma1 % 11);
+        if (dig1 >= 10) dig1 = 0;
+        if (dig1 != (cpf.charAt(9) - '0')) return false;
+
+        int soma2 = 0;
+        for (int i = 0; i < 10; i++) soma2 += (cpf.charAt(i) - '0') * (11 - i);
+        int dig2 = 11 - (soma2 % 11);
+        if (dig2 >= 10) dig2 = 0;
+        return dig2 == (cpf.charAt(10) - '0');
     }
 }

@@ -1,48 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox spacing="12" xmlns="http://javafx.com"
-      xmlns:fx="http://javafx.com"
-      fx:controller="org.example.previcontrol.controller.ClienteController">
-    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
-
+<VBox spacing="12" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.previcontrol.controller.ClienteController">
+    <padding>
+        <Insets bottom="14" left="14" right="14" top="14" />
+    </padding>
     <VBox spacing="10" styleClass="card">
-        <Label text="Cadastro de Cliente" styleClass="section-title"/>
+        <Label styleClass="section-title" text="Dados do Cliente" />
         <GridPane hgap="12" vgap="10">
-            <Label text="Nome*:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="txtClienteNome" prefWidth="240" promptText="Nome completo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-
-            <Label text="CPF*:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
-            <TextField fx:id="txtClienteCpf" promptText="000.000.000-00" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
-
-            <Label text="Telefone:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <TextField fx:id="txtClienteTelefone" promptText="(00) 00000-0000" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-
-            <Label text="Nascimento:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
-            <DatePicker fx:id="dpClienteNascimento" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
-
-            <Label text="Observação:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-            <TextField fx:id="txtClienteObservacao" promptText="Anotações sobre o cliente" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+            <Label text="Nome*:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtClienteNome" promptText="Nome completo" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="0" />
+            <Label text="CPF*:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField fx:id="txtClienteCpf" promptText="CPF" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+            <Label text="Telefone:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtClienteTelefone" promptText="(62) 99999-9999" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Nascimento:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <DatePicker fx:id="dpClienteNascimento" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <Label text="Observação:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="txtClienteObs" promptText="Observações importantes" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
         </GridPane>
-
-        <HBox spacing="8" alignment="CENTER_LEFT">
-            <Button text="Salvar Cliente" styleClass="button-primary" onAction="#salvarCliente"/>
-            <Button text="Excluir" styleClass="button-danger" onAction="#excluirCliente"/>
-            <Button text="Limpar" onAction="#limparCliente"/>
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Button text="Salvar / Atualizar"
+                    styleClass="button-primary"
+                    onAction="#salvarCliente"/>
+            <Button onAction="#excluirCliente"
+                    style="-fx-background-color: #E53935; -fx-text-fill: white; -fx-background-radius: 6px; -fx-cursor: hand;"
+                    text="Excluir" />
+            <Button onAction="#limparCliente" text="Limpar" />
+            <Region HBox.hgrow="ALWAYS" />
+            <TextField fx:id="txtBuscaCliente" onKeyReleased="#filtrarClientes" prefWidth="240" promptText="Buscar por nome ou CPF..." />
         </HBox>
     </VBox>
-
     <TableView fx:id="tblClientes" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colClienteId" text="ID" prefWidth="50"/>
-            <TableColumn fx:id="colClienteNome" text="Nome" prefWidth="200"/>
-            <TableColumn fx:id="colClienteCpf" text="CPF" prefWidth="130"/>
-            <TableColumn fx:id="colClienteTelefone" text="Telefone" prefWidth="130"/>
-            <TableColumn fx:id="colClienteNascimento" text="Nascimento" prefWidth="110"/>
-            <TableColumn fx:id="colClienteObservacao" text="Observação" prefWidth="180"/>
+            <TableColumn fx:id="colClienteId" prefWidth="55" text="ID" />
+            <TableColumn fx:id="colClienteNome" prefWidth="240" text="Nome" />
+            <TableColumn fx:id="colClienteCpf" prefWidth="140" text="CPF" />
+            <TableColumn fx:id="colClienteTelefone" prefWidth="140" text="Telefone" />
+            <TableColumn fx:id="colClienteIdade" prefWidth="70" text="Idade" />
+            <TableColumn fx:id="colClienteObs" prefWidth="280" text="Observação" />
         </columns>
     </TableView>
 </VBox>
