@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" xmlns="http://javafx.com"
+      xmlns:fx="http://javafx.com"
+      fx:controller="org.example.previcontrol.controller.AdvogadoController">
+    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+
+    <VBox spacing="10" styleClass="card">
+        <Label text="Cadastro de Advogado" styleClass="section-title"/>
+        <GridPane hgap="12" vgap="10">
+            <Label text="Nome*:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtAdvogadoNome" prefWidth="240" promptText="Nome completo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="CPF*:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtAdvogadoCpf" promptText="000.000.000-00" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Telefone:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtAdvogadoTelefone" promptText="(00) 00000-0000" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="OAB*:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtAdvogadoOab" promptText="Ex.: GO12345" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button text="Salvar Advogado" styleClass="button-primary" onAction="#salvarAdvogado"/>
+            <Button text="Excluir" styleClass="button-danger" onAction="#excluirAdvogado"/>
+            <Button text="Limpar" onAction="#limparAdvogado"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="tblAdvogados" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colAdvogadoId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colAdvogadoNome" text="Nome" prefWidth="220"/>
+            <TableColumn fx:id="colAdvogadoCpf" text="CPF" prefWidth="140"/>
+            <TableColumn fx:id="colAdvogadoTelefone" text="Telefone" prefWidth="140"/>
+            <TableColumn fx:id="colAdvogadoOab" text="OAB" prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>
