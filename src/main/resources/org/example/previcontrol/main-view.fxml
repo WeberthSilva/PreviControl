@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com"
+            xmlns:fx="http://javafx.com"
+            fx:controller="org.example.previcontrol.controller.MainController"
+            prefWidth="980" prefHeight="650">
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Clientes">
+                <fx:include source="aba-clientes.fxml"/>
+            </Tab>
+            <Tab text="Advogados">
+                <fx:include source="aba-advogados.fxml"/>
+            </Tab>
+            <Tab text="Pedidos">
+                <fx:include source="aba-pedidos.fxml"/>
+            </Tab>
+            <Tab text="Pagamentos">
+                <fx:include source="aba-pagamentos.fxml"/>
+            </Tab>
+            <Tab text="Relatórios e Backup">
+                <fx:include source="aba-relatorios.fxml"/>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
