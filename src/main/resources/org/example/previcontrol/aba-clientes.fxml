@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" xmlns="http://javafx.com"
+      xmlns:fx="http://javafx.com"
+      fx:controller="org.example.previcontrol.controller.ClienteController">
+    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+
+    <VBox spacing="10" styleClass="card">
+        <Label text="Cadastro de Cliente" styleClass="section-title"/>
+        <GridPane hgap="12" vgap="10">
+            <Label text="Nome*:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtClienteNome" prefWidth="240" promptText="Nome completo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="CPF*:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtClienteCpf" promptText="000.000.000-00" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Telefone:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtClienteTelefone" promptText="(00) 00000-0000" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Nascimento:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <DatePicker fx:id="dpClienteNascimento" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Observação:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtClienteObservacao" promptText="Anotações sobre o cliente" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+        </GridPane>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button text="Salvar Cliente" styleClass="button-primary" onAction="#salvarCliente"/>
+            <Button text="Excluir" styleClass="button-danger" onAction="#excluirCliente"/>
+            <Button text="Limpar" onAction="#limparCliente"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="tblClientes" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colClienteId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colClienteNome" text="Nome" prefWidth="200"/>
+            <TableColumn fx:id="colClienteCpf" text="CPF" prefWidth="130"/>
+            <TableColumn fx:id="colClienteTelefone" text="Telefone" prefWidth="130"/>
+            <TableColumn fx:id="colClienteNascimento" text="Nascimento" prefWidth="110"/>
+            <TableColumn fx:id="colClienteObservacao" text="Observação" prefWidth="180"/>
+        </columns>
+    </TableView>
+</VBox>
