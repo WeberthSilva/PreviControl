@@ -13,6 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import org.example.previcontrol.model.enums.FormaPagamento;
 import org.example.previcontrol.model.enums.StatusPagamento;
 
 @Entity
@@ -30,11 +31,15 @@ public class Pagamento {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal valor;
 
-    @Column(name = "data_vencimento", nullable = false)
+    @Column(name = "data_vencimento")
     private LocalDate dataVencimento;
 
     @Column(name = "data_pagamento")
     private LocalDate dataPagamento;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "forma_pagamento", length = 30)
+    private FormaPagamento formaPagamento;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
@@ -57,9 +62,28 @@ public class Pagamento {
         this.status = status != null ? status : StatusPagamento.PENDENTE;
     }
 
+    public Pagamento(
+            PedidoAposentadoria pedido,
+            BigDecimal valor,
+            LocalDate dataVencimento,
+            LocalDate dataPagamento,
+            FormaPagamento formaPagamento,
+            StatusPagamento status
+    ) {
+        this(pedido, valor, dataVencimento, dataPagamento, status);
+        this.formaPagamento = formaPagamento;
+    }
+
     public void marcarComoPago(LocalDate dataPagamento) {
         this.dataPagamento = dataPagamento != null ? dataPagamento : LocalDate.now();
         this.status = StatusPagamento.PAGO;
+    }
+
+    public void marcarComoPago(LocalDate dataPagamento, FormaPagamento formaPagamento) {
+        marcarComoPago(dataPagamento);
+        if (formaPagamento != null) {
+            this.formaPagamento = formaPagamento;
+        }
     }
 
     public void verificarAtraso() {
@@ -108,6 +132,14 @@ public class Pagamento {
 
     public void setDataPagamento(LocalDate dataPagamento) {
         this.dataPagamento = dataPagamento;
+    }
+
+    public FormaPagamento getFormaPagamento() {
+        return formaPagamento;
+    }
+
+    public void setFormaPagamento(FormaPagamento formaPagamento) {
+        this.formaPagamento = formaPagamento;
     }
 
     public StatusPagamento getStatus() {

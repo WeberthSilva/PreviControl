@@ -72,4 +72,34 @@ public class AdvogadoDAO {
             em.close();
         }
     }
+
+    public Advogado buscarOuCriarPerfilUnico() {
+        EntityManager em = JpaUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            List<Advogado> lista = em.createQuery("SELECT a FROM Advogado a ORDER BY a.id ASC", Advogado.class)
+                    .setMaxResults(1)
+                    .getResultList();
+
+            if (!lista.isEmpty()) {
+                return lista.get(0);
+            }
+
+            Advogado padrao = new Advogado();
+            padrao.setNome("Advogado Responsável");
+            padrao.setOab("000000");
+            padrao.setCpf("00000000000");
+            padrao.setTelefone("");
+
+            tx.begin();
+            em.persist(padrao);
+            tx.commit();
+            return padrao;
+        } catch (RuntimeException e) {
+            if (tx.isActive()) tx.rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
 }

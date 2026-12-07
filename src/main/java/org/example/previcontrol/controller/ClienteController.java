@@ -75,7 +75,6 @@ onAlteradoCallback) {
         if (cpf.matches("(\\d)\\1{10}")) {
             return false;
         }
-
         int soma1 = 0;
         for (int i = 0; i < 9; i++) {
             soma1 += (cpf.charAt(i) - '0') * (10 - i);
@@ -156,11 +155,6 @@ onAlteradoCallback) {
     }
 
     private LocalDate lerDataNascimento() {
-        try {
-            dpClienteNascimento.setValue(null);
-        } catch (Exception ignored) {
-        }
-
         LocalDate valor = dpClienteNascimento.getValue();
         if (valor != null) {
             return valor;
@@ -174,7 +168,9 @@ onAlteradoCallback) {
         texto = texto.trim();
         for (String pattern : List.of("dd/MM/yyyy", "d/M/yyyy", "yyyy-MM-dd")) {
             try {
-                return LocalDate.parse(texto, DateTimeFormatter.ofPattern(pattern));
+                LocalDate parsed = LocalDate.parse(texto, DateTimeFormatter.ofPattern(pattern));
+                dpClienteNascimento.setValue(parsed);
+                return parsed;
             } catch (Exception ignored) {
             }
         }
@@ -221,8 +217,8 @@ onAlteradoCallback) {
        clientesObs.setAll(todos);
     } else {
        clientesObs.setAll(todos.stream()
-             .filter(c -> c.getNome().toLowerCase().contains(filtro) ||
-c.getCpf().toLowerCase().contains(filtro))
+             .filter(c -> c.getNome().toLowerCase().startsWith(filtro) ||
+c.getCpf().toLowerCase().startsWith(filtro))
              .collect(Collectors.toList()));
     }
   }

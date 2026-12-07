@@ -5,6 +5,7 @@ module org.example.previcontrol {
     requires org.hibernate.orm.core;
     requires java.sql;
     requires java.naming;
+    requires org.postgresql.jdbc;
 
     opens org.example.previcontrol.app to javafx.fxml;
     opens org.example.previcontrol.controller to javafx.fxml;
