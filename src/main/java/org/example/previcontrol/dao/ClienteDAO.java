@@ -66,7 +66,7 @@ public class ClienteDAO {
     public List<Cliente> listarTodos() {
         EntityManager em = JpaUtil.getEntityManager();
         try {
-            return em.createQuery("SELECT c FROM Cliente c ORDER BY c.nome", Cliente.class)
+            return em.createQuery("SELECT c FROM Cliente c ORDER BY c.id ASC", Cliente.class)
                     .getResultList();
         } finally {
             em.close();
