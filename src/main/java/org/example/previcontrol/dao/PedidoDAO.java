@@ -107,4 +107,19 @@ public class PedidoDAO {
             em.close();
         }
     }
+    public List<PedidoAposentadoria> listarComDocumentosPendentes() {
+        EntityManager em = JpaUtil.getEntityManager();
+        try {
+            return em.createQuery(
+                    "SELECT DISTINCT p FROM PedidoAposentadoria p "
+                            + "LEFT JOIN FETCH p.cliente "
+                            + "LEFT JOIN FETCH p.advogado "
+                            + "WHERE TRIM(COALESCE(p.documentosPendentes, '')) <> '' "
+                            + "ORDER BY p.id DESC",
+                    PedidoAposentadoria.class
+            ).getResultList();
+        } finally {
+            em.close();
+        }
+    }
 }
