@@ -43,7 +43,7 @@ public class MainController {
         try {
             URL fxmlUrl = getClass().getResource("/org/example/previcontrol/view/aba-advogados.fxml");
             if (fxmlUrl == null) {
-                fxmlUrl = getClass().getResource("/org/example/previcontrol/aba-advogados.fxml");
+                fxmlUrl = getClass().getResource("/org/example/previcontrol/view/aba-advogados.fxml");
             }
             if (fxmlUrl == null) {
                 alertaErro("Arquivo aba-advogados.fxml não encontrado nos recursos.");

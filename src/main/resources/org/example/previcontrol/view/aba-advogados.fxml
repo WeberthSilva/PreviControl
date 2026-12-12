@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.previcontrol.controller.AdvogadoController">
+    <padding>
+        <Insets top="18" right="18" bottom="18" left="18"/>
+    </padding>
+
+    <VBox spacing="16" maxWidth="820" styleClass="card">
+        <padding>
+            <Insets top="18" right="20" bottom="18" left="20"/>
+        </padding>
+
+        <!-- Cabeçalho estilo Perfil -->
+        <HBox spacing="14" alignment="CENTER_LEFT">
+            <StackPane minWidth="54" minHeight="54" maxWidth="54" maxHeight="54"
+                       style="-fx-background-color: #16325c; -fx-background-radius: 27;">
+                <Label text="OAB"
+                       style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+            </StackPane>
+
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Perfil do Advogado" styleClass="section-title"/>
+                <Label text="Identificação profissional utilizada nos pedidos e registos do sistema"
+                       style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+            </VBox>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Campos do perfil -->
+        <GridPane hgap="14" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="80" prefWidth="90"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="180"/>
+                <ColumnConstraints minWidth="75" prefWidth="85"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="180"/>
+            </columnConstraints>
+
+            <Label text="Nome*:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtAdvogadoNome" promptText="Nome completo do advogado"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="CPF*:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtAdvogadoCpf" promptText="Somente números ou formatado"
+                       GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Telefone:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtAdvogadoTelefone" promptText="(DDD) 90000-0000"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="OAB*:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtAdvogadoOab" promptText="Ex.: OAB/GO 12345"
+                       GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Ação -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button text="Salvar Dados" styleClass="button-primary" onAction="#salvarAdvogado"/>
+            <Label text="Alterações aplicadas ao perfil principal do escritório."
+                   style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+        </HBox>
+    </VBox>
+</VBox>

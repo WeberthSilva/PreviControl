@@ -40,3 +40,5 @@ backups/
 *.db
 *.mv.db
 *.trace.db
+# Configurações locais do banco
+previcontrol.properties

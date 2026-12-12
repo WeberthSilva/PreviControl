@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.previcontrol.controller.PedidoController">
+    <padding>
+        <Insets top="14" right="14" bottom="14" left="14"/>
+    </padding>
+
+    <VBox spacing="12" styleClass="card">
+        <padding>
+            <Insets top="14" right="16" bottom="14" left="16"/>
+        </padding>
+
+        <Label text="Cadastro de Pedido de Aposentadoria" styleClass="section-title"/>
+
+        <GridPane hgap="12" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="95" prefWidth="110"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="190"/>
+                <ColumnConstraints minWidth="105" prefWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="190"/>
+            </columnConstraints>
+
+            <!-- Linha 0: Protocolo e Tipo -->
+            <Label text="Protocolo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtPedidoProtocolo" promptText="Número do protocolo (opcional)"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Tipo*:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cbPedidoTipo" maxWidth="Infinity"
+                      GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <!-- Linha 1: Situação e Abertura -->
+            <Label text="Situação*:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbPedidoSituacao" maxWidth="Infinity"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Abertura*:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <DatePicker fx:id="dpPedidoAbertura" maxWidth="Infinity"
+                        GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <!-- Linha 2: Cliente e Advogado -->
+            <Label text="Cliente*:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbPedidoCliente" maxWidth="Infinity"
+                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Advogado:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cbPedidoAdvogado" maxWidth="Infinity" disable="true"
+                      GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+            <!-- Linha 3: Honorários e Docs Pendentes -->
+            <Label text="Honorários (R$):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtPedidoHonorarios" promptText="Ex.: 2500.00"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Docs Pendentes:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtPedidoDocsPendentes" promptText="Ex.: CNIS, Laudo"
+                       GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+            <!-- Linha 4: Documento -->
+            <Label text="Documento:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <HBox spacing="8" alignment="CENTER_LEFT" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                <TextField fx:id="txtNovoDocumento" promptText="Novo documento (ex.: RG, CPF)"
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="Cadastrar Doc" onAction="#adicionarDocumento"/>
+            </HBox>
+
+            <ComboBox fx:id="cbPedidoDocumento" maxWidth="Infinity" promptText="Selecionar documento"
+                      GridPane.rowIndex="4" GridPane.columnIndex="2" GridPane.columnSpan="2"/>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Barra de ações e filtro -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Salvar Pedido" styleClass="button-primary" onAction="#salvarPedido"/>
+            <Button text="Excluir" styleClass="button-danger" onAction="#excluirPedido"/>
+            <Button text="Limpar" onAction="#limparPedido"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Situação:"/>
+            <ComboBox fx:id="cbFiltroSituacaoPedido" prefWidth="175" onAction="#filtrarPedidos"/>
+            <Button text="Todos" onAction="#mostrarTodosPedidos"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="tblPedidos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colPedidoId" text="ID" prefWidth="55"/>
+            <TableColumn fx:id="colPedidoProtocolo" text="Protocolo" prefWidth="120"/>
+            <TableColumn fx:id="colPedidoCliente" text="Cliente" prefWidth="210"/>
+            <TableColumn fx:id="colPedidoAdvogado" text="Advogado" prefWidth="170"/>
+            <TableColumn fx:id="colPedidoTipo" text="Tipo" prefWidth="150"/>
+            <TableColumn fx:id="colPedidoSituacao" text="Situação" prefWidth="140"/>
+            <TableColumn fx:id="colPedidoHonorarios" text="Honorários" prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>
